@@ -133,8 +133,8 @@ For users who do want to publish, the publish-prep capability should pair with:
 
 - **A research-site scaffold** (build.mjs + manifest.json + template, with
   `<!-- public:hide -->` strip + `wrapTables` + index generator). The current
-  reference implementation lives in
-  `~/everything/resources/research/site/`. When extracted, this becomes a
+  reference implementation lives in the author's private research site. When
+  extracted, this becomes a
   template the user can copy into a new repo + Vercel project.
 - **The four-lens sub-agent specs** as user-configurable. A user with no PII
   concerns might skip L1; a user with multi-author work might expand L1 to
@@ -142,8 +142,8 @@ For users who do want to publish, the publish-prep capability should pair with:
   add a fifth lens (e.g., legal/compliance scrub).
 - **The `<!-- public:hide -->` marker convention** as the standard build-time
   transform for internal-only content.
-- **A `publish-properties` schema** parallel to the rule at
-  `~/.claude/rules/publish-properties.md` — frontmatter fields (`publish`,
+- **A `publish-properties` schema** parallel to a private
+  publish-properties rule, with frontmatter fields (`publish`,
   `publish_status`, `publish_url`) that mirror manifest reality.
 
 ### Open questions for the standalone-repo state
@@ -162,12 +162,6 @@ For users who do want to publish, the publish-prep capability should pair with:
 
 ## See also
 
-- `~/.claude/rules/publish-properties.md` — frontmatter publish-field schema
-  and reconciliation rules between source and manifest
-- `~/everything/resources/research/site/build.mjs` — `<!-- public:hide -->`
-  strip implementation; `wrapTables` precedent for build-time transforms
-- `~/everything/resources/research/site/components.md` — markdown convention
-  registry for the research site (cross-link callouts, etc.)
 - Phase 4 of this skill (`references/report-standardization.md`) — the
   Research Success Report / Path Navigation section pattern is canonical
   Titan output. Publish-prep typically wraps this section with
