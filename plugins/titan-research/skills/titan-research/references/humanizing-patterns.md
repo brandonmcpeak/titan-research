@@ -14,8 +14,8 @@ note: >
 A small, durable pattern set for the final editorial pass on AI-generated
 research artifacts intended for standalone publication. The intent is
 **surgical punch-up** — detect specific tells, apply specific moves, stop.
-NOT a full voice-rewrite. Heavy rewriting belongs in `publish-prep.md` or
-a separate editorial step.
+NOT a full voice-rewrite. Heavy rewriting belongs in
+`publication-grade-pass.md` or a separate editorial step.
 
 ## When to Use
 
@@ -48,7 +48,7 @@ These phrases are high-frequency AI tells that rarely earn their place in standa
 
 The list grows with each run; add tells you notice repeatedly.
 
-**Publication-grade additions:** the bottom four rows (`comprehensive`, `robust`, `tapestry`/`realm`, `throughout this report`/`as we have seen`) were surfaced by the 2026-05-13 V2 self-critique pass on the claude-design-skill master report. They are extensions to the always-on baseline, applied at synthesis-level (the master report when public-shareable framing is invoked). See `publication-grade-pass.md` for the full discipline.
+**Publication-grade additions:** the bottom four rows (`comprehensive`, `robust`, `tapestry`/`realm`, `throughout this report`/`as we have seen`) are extensions to the always-on baseline, applied at synthesis-level (the master report when public-shareable framing is invoked). See `publication-grade-pass.md` for the full discipline.
 
 ## Sentence-Shape Moves
 
@@ -97,4 +97,4 @@ Three of four tells stripped (furthermore, it's important to note, leveraged, jo
 
 ## Reference Use
 
-This file is loaded by `multi-phase-protocol.md` Standalone-Readability Lens. The lens dispatches a sub-agent prompted with this file's detect patterns; the orchestrator applies the surgical moves in-line. Can also be loaded directly during `publish-prep.md` lens passes.
+This file is loaded by `multi-phase-protocol.md` Standalone-Readability Lens. The lens dispatches a sub-agent prompted with this file's detect patterns; the orchestrator applies the surgical moves in-line.

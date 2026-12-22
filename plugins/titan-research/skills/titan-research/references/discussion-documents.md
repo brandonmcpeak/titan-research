@@ -94,4 +94,4 @@ question's specific insight, not attempt to re-summarize the entire report.
 
 ## Filing Location
 
-Same directory as the parent report: `resources/research/reports/`
+Same directory as the parent report: `research/reports/`

@@ -24,11 +24,11 @@ Load this reference when:
 - Brief frontmatter has `publication_grade: true` (explicit flag)
 - Brief invokes "public-shareable" framing in scope or success criteria
 - Master report is destined for the paired research site, published essay, client deliverable, or external partner
-- User explicitly invokes the pass via `/titan publication` or similar
+- User asks for a publication-grade pass
 
 Skip when:
 
-- Master is internal-only, decision-input for build, or AI-consumable artifact (SKILL_SPEC, planning doc downstream)
+- Master is internal-only, decision-input for build, or AI-consumable artifact (a skill spec, planning doc downstream)
 - A single-phase report serving as intermediate working document
 - The Standalone-Readability Lens has run and the destination is internal sharing only
 
@@ -59,7 +59,7 @@ Skip when:
 > 7. **Voice issues** (paragraphs that read like a LinkedIn post, corporate brochure, research-paper, or LLM output rather than consultant briefing)
 > 8. **Structural issues** (tables/lists used for content that should be prose; dense claim-stacking; BLUF that buries the lede; restated cross-section references)
 >
-> Do NOT rewrite. Output a `CRITIQUE_master-vN_<date>.md` file with one numbered finding per issue. Each finding carries: location (line or section), severity (HIGH / MEDIUM / LOW), evidence quote, recommended fix in one sentence.
+> Do NOT rewrite and do not write a file. Return the full text of `CRITIQUE_master-vN_<date>.md`, one numbered finding per issue; the main session saves it. Each finding carries: location (line or section), severity (HIGH / MEDIUM / LOW), evidence quote, recommended fix in one sentence.
 
 ## CRITIQUE File Template
 
@@ -179,13 +179,3 @@ These extend (not replace) the `humanizing-patterns.md` list, which still applie
 - **Surgical-only V2.** If V2 is just V1 with em-dashes replaced, the voice issue (the deepest of the directives) was missed. V2 is a FULL prose rewrite at the BLUF, cross-phase, and pillar-synthesis level. Tables and source lists may be retained verbatim.
 - **Auto-running on every master.** This pass is heavy. Reserve for genuinely public-shareable masters. The Standalone-Readability Lens handles the always-on case.
 - **Deleting V1.** Retain V1 as intermediate working version. The critique trail starts at V1; future runs and future skill iterations may need to reference what was elevated.
-
-## Reference Implementation
-
-The 2026-05-13 claude-design-skill run is the worked example:
-
-- V1 master: `resources/research/reports/claude-design-skill_run_2026-05-13/RESEARCH_REPORT_claude-design-skill_master_v1_2026-05-13.md`
-- CRITIQUE: `resources/research/reports/claude-design-skill_run_2026-05-13/CRITIQUE_master-v1_2026-05-13.md` (29 findings; F25-F29 capture the publication-grade gap)
-- V2 master: `resources/research/reports/claude-design-skill_run_2026-05-13/RESEARCH_REPORT_claude-design-skill_master_v2_2026-05-13.md`
-
-Walk these three files in sequence to internalize the V1 → CRITIQUE → V2 progression. The V2 master is the discipline's reference implementation; the acceptance gates above were calibrated to pass on it.

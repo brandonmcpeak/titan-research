@@ -58,8 +58,8 @@ The system gets smarter with use.
 | Term | Definition |
 |------|------------|
 | BLUF | Bottom Line Up Front. 1-2 sentence executive summary with the single highest-leverage insight and confidence score |
-| DOR | Definition of Research. The structured brief that defines scope, constraints, and success criteria before research begins |
-| Pillar | A thematic research stream mapped to an agent or search allocation. Up to 6 pillars per research run |
+| DOR | Definition of Ready. The bar a brief must clear: it defines scope, constraints, and success criteria before research begins |
+| Pillar | A thematic research stream mapped to an agent or search allocation. A typical report runs 3 to 8 |
 | Brief | The intake document that captures the research question, scope, constraints, and validation standard. Created in Phase 0 |
 | Emergence | Discoveries that don't fit the original pillar structure. May be the most important findings. 10-50% capacity reserved |
 | Navigation Section | The "Research Success Report & Path Navigation" section at the end of every report. Maps remaining questions and next actions |

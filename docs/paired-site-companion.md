@@ -27,7 +27,7 @@ synthesizes into a single publish-prep report.
 
 | Lens | Looking for | Examples (depersonalized) |
 |---|---|---|
-| **L1 personalization scrub** | PII, names, person-specific framing, internal artifact references, vault-path leaks | "Brandon's plan", "Ken's domain", "Report B handles…", `people/<x>/research/...` paths, "for our client" |
+| **L1 personalization scrub** | PII, names, person-specific framing, internal artifact references, vault-path leaks | "Kim's commute", "our garage", "the other report covers…", `people/<x>/research/...` paths, "for our client" |
 | **L2 context-assumption** | Statements that assume the reader knows the brief, chat context, or surrounding work | "This is the tooling we'll use" without saying who 'we' is; "as discussed earlier"; references to the brief without quoting it |
 | **L3 continuity / fresh-eyes** | Dangling references, undefined-yet-used terms, transitions that need a bridge sentence for a cold reader | Section header changes that jolt; concepts introduced in passing then used as if fully defined; abrupt meta-section transitions |
 | **L4 light readability** | Clarity-only suggestions where meaning is high-confidence preserved | Passive→active where actor is clear, removing ambiguous pronouns, splitting overlong sentences. **Skip** if the edit would alter meaning even slightly. |
@@ -54,11 +54,11 @@ findings:
     location:
       section: "§3 Key Findings #3"
       line: 45
-    issue: "Names two specific individuals as the audience the tooling is screening."
-    excerpt: "This is the tooling Ken Harris and Brandon will be screened by"
+    issue: "Speaks to the one person the report on bike chains was written for."
+    excerpt: "For Kim's commute, start with the wax lubricant"
     suggested_edit:
-      before: "This is the tooling Ken Harris and Brandon will be screened by"
-      after: "This is the tooling now common in 2025–2026 hiring stacks"
+      before: "For Kim's commute, start with the wax lubricant"
+      after: "For a daily commute in the rain, start with the wax lubricant"
   - id: L1-002
     ...
 ```
@@ -116,49 +116,11 @@ hiding. Hiding is for content that has no honest generalization.
 ## Versioning
 
 No version bump for publish-prep edits unless meaning materially changes.
-Generalizing "Brandon's resume" → "the candidate's resume" is a content fix,
+Generalizing "Kim's commute" → "a daily commute" is a content fix,
 not a new version. Substantively cutting an entire section warrants a note in
 the file's status field but not necessarily a version increment. The frontmatter
 `publish_status` and `publish_url` track deployed state; that's separate from
 content version.
-
-## Forward-looking notes (skill-extraction roadmap)
-
-When titan-research is extracted to a standalone, publishable repository
-(target: self-contained, not dependent on the local AI-operations system repo),
-this phase remains optional. Users who do not run a paired research site
-simply do not invoke it.
-
-For users who do want to publish, the publish-prep capability should pair with:
-
-- **A research-site scaffold** (build.mjs + manifest.json + template, with
-  `<!-- public:hide -->` strip + `wrapTables` + index generator). The current
-  reference implementation lives in the author's private research site. When
-  extracted, this becomes a
-  template the user can copy into a new repo + Vercel project.
-- **The four-lens sub-agent specs** as user-configurable. A user with no PII
-  concerns might skip L1; a user with multi-author work might expand L1 to
-  include co-author names; a user publishing for a regulated industry might
-  add a fifth lens (e.g., legal/compliance scrub).
-- **The `<!-- public:hide -->` marker convention** as the standard build-time
-  transform for internal-only content.
-- **A `publish-properties` schema** parallel to a private
-  publish-properties rule, with frontmatter fields (`publish`,
-  `publish_status`, `publish_url`) that mirror manifest reality.
-
-### Open questions for the standalone-repo state
-
-- Should publish-prep be inside titan-research or in a separate
-  `research-site` capability that titan-research optionally invokes? Leaning
-  toward "inside titan-research" for v1; split out only if non-research
-  artifacts (essays, briefs, post-mortems) need the same lenses.
-- How does the four-lens spec generalize beyond research reports to other
-  publishable artifact types? L1–L3 are likely portable; L4 is artifact-shape-
-  dependent.
-- How does this interact with sequential chaining? When Report N triggers
-  Brief N+1, both are internal until publishing intent. Publish-prep on the
-  whole chain at once may surface continuity issues across reports better
-  than per-report passes.
 
 ## See also
 

@@ -1,0 +1,91 @@
+<!--
+  PRE-BRIEF DIALOGUE SURFACE — copy-from skeleton (titan-research Phase 0.5)
+  Spec + discipline: references/prebrief-surface-template.md
+  HOW TO USE: copy this, fill the [FILL: ...] slots, ADD library modules / REMOVE non-relevant
+  core modules per the deviation discipline, STRIP all these HTML comments, then render via
+  your client's inline widget tool. This is a starting point, not a box — compose for the actual research need.
+  Comments here are guidance only and MUST be removed before rendering (they break streaming).
+-->
+
+<h2 class="sr-only">[FILL: one-sentence summary of what this pre-brief dialogue surface is asking the human to sharpen]</h2>
+
+<style>
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.m{background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:13px 15px}
+.mh{display:flex;align-items:center;gap:8px;font-weight:500;font-size:15px;color:var(--color-text-primary)}
+.mh i{color:var(--color-text-secondary)}
+.md{color:var(--color-text-secondary);font-size:14px;line-height:1.55;margin-top:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.b{background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:5px 11px;font-family:var(--font-sans);font-size:13px;color:var(--color-text-primary);cursor:pointer}
+.b:hover{border-color:var(--color-border-secondary)}
+.bp{border-color:var(--color-border-info);color:var(--color-info)}
+.q{display:flex;gap:9px;align-items:flex-start;margin-top:9px}
+.qn{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;background:var(--color-background-tertiary);color:var(--color-text-secondary)}
+textarea{width:100%;box-sizing:border-box;background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:9px 11px;font-family:var(--font-sans);font-size:14px;color:var(--color-text-primary);min-height:64px;resize:vertical}
+</style>
+
+<div style="padding:1rem 0;display:flex;flex-direction:column;gap:11px">
+
+  <!-- MODULE 1 — what we're hearing (CORE). Omit only if the need was already perfectly stated. -->
+  <div class="m" style="border-left:3px solid var(--color-info)">
+    <div class="mh"><i class="ti ti-ear" aria-hidden="true"></i> what we're hearing</div>
+    <div class="md">[FILL: restated need in one or two lines]<br><span style="color:var(--color-text-tertiary)">our hypothesis about the real goal underneath: [FILL: the suspected deeper goal / pain]</span></div>
+  </div>
+
+  <!-- MODULE 2 — where it's not clear enough (CORE, load-bearing). Rarely omit. -->
+  <div class="m" style="border-left:3px solid var(--color-warning)">
+    <div class="mh"><i class="ti ti-help-circle" aria-hidden="true"></i> where it's not clear enough yet</div>
+    <div class="md">[FILL: the 2-4 under-specified spots / unstated assumptions / ambiguous scope that block a good strategy]</div>
+  </div>
+
+  <!-- MODULE 3 — Socratic questions (CORE). The FEW sharpest, each reactable. -->
+  <div class="m">
+    <div class="mh"><i class="ti ti-bulb" aria-hidden="true"></i> the questions that most change the research</div>
+    <div class="q"><div class="qn">1</div><div style="flex:1"><div style="font-size:14px;color:var(--color-text-primary)">[FILL: sharpest question 1]</div></div></div>
+    <div class="q"><div class="qn">2</div><div style="flex:1"><div style="font-size:14px;color:var(--color-text-primary)">[FILL: sharpest question 2]</div></div></div>
+    <!-- add/remove questions; keep to the few that genuinely change the research -->
+    <div class="md" style="margin-top:8px;color:var(--color-text-tertiary)">Answer in the field below, by number.</div>
+  </div>
+
+  <!-- MODULE 4 — frame elevations (CORE). Offered, not imposed. Omit if no better framing exists. -->
+  <div class="m">
+    <div class="mh"><i class="ti ti-arrows-maximize" aria-hidden="true"></i> reframes that might serve you better</div>
+    <div class="md">[FILL: reframe 1 — how it changes the research]</div>
+    <div class="row">
+      <button class="b bp" onclick="sendPrompt('Adopt this reframe: [FILL: reframe 1 short label]')">adopt this reframe</button>
+      <button class="b" onclick="sendPrompt('Keep my original framing, not the reframe.')">keep my framing</button>
+    </div>
+  </div>
+
+  <!-- MODULE 5 — profile + approach (CORE). Where the human steers the research TYPE. -->
+  <div class="m">
+    <div class="mh"><i class="ti ti-route" aria-hidden="true"></i> research profile + approach</div>
+    <div class="md">Detected profile: <span style="font-weight:500;color:var(--color-text-primary)">[FILL: technical / historical / textual / market / ...]</span>. [FILL: one line on the forming engine + pillar approach for this profile]</div>
+    <div class="row">
+      <button class="b bp" onclick="sendPrompt('Profile confirmed: [FILL: profile]. Proceed.')">profile is right</button>
+      <button class="b" onclick="sendPrompt('Wrong profile — it should be: ')">it's a different profile</button>
+    </div>
+  </div>
+
+  <!-- LIBRARY MODULE SLOT (optional) — add modules from references/prebrief-surface-template.md
+       per profile/circumstance: tension/camp map, time-era framing, source-landscape preview,
+       decision-at-stake, comparable/prior-art, constraint/cost, evidence-bar, or a new one you
+       invent. Each added module must be justifiable. Example (delete if not used):
+  <div class="m">
+    <div class="mh"><i class="ti ti-git-fork" aria-hidden="true"></i> the camps on this topic</div>
+    <div class="md">[FILL: the opposing schools / traditions / frameworks to represent fairly]</div>
+  </div>
+  -->
+
+  <!-- OPEN FIELD (CORE interaction) — the nuanced-input channel. Always keep. -->
+  <div class="m" style="border:1px solid var(--color-border-info);background:var(--color-background-info)">
+    <div class="mh"><i class="ti ti-message-2" aria-hidden="true"></i> sharpen it (answer the questions, correct anything, add what we missed)</div>
+    <textarea id="sharpen" placeholder="Answer by number, correct a misread, or tell us what we're missing..."></textarea>
+    <div class="row">
+      <button class="b bp" onclick="sendPrompt('Here is my sharpening of the research need:\n\n' + (document.getElementById('sharpen').value || '(no edits)'))">send my sharpening</button>
+      <!-- CLOSURE OPTIONS — include from ROUND 2 onward (forward momentum): -->
+      <button class="b" onclick="sendPrompt('Good enough — run with it. Build the brief from where we are.')">good enough, run with it</button>
+    </div>
+  </div>
+
+</div>

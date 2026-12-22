@@ -26,7 +26,7 @@ not just what was planned.
 
 ## When This Activates
 
-- Phase 0.5 (Socratic Stress Test): set expectations that the brief will evolve
+- Phase 0.5 (the pre-brief dialogue): set expectations that the brief will evolve
 - Phase 2 (Deep Investigation): detect and flag emergent patterns during research
 - Phase 4 (Output): adapt report structure to accommodate discoveries
 
@@ -138,6 +138,6 @@ Never remove planned sections to make room for emergent ones. Add, do not replac
 After research, the brief may need updating:
 
 - Add emergent questions to "Unknown Unknowns (Anticipated)" retroactively
-- Note in Claude Working Notes what emergence revealed about brief quality
+- Note in Setup Notes what emergence revealed about brief quality
 - If emergence fundamentally reframes the core question, note this in the
   Research Success Report, not by silently editing the brief

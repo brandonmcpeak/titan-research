@@ -38,7 +38,7 @@ On status change, rename file: `BRIEF_topic_VALIDATED_v1_YYYY-MM-DD.md`
 
 ## File Location
 
-Save briefs to: `resources/research/briefs/`
+Save briefs to: `research/briefs/`
 
 Create the directory if it does not exist.
 
@@ -68,6 +68,8 @@ Update lifecycle fields as the brief progresses:
 - `research_report: RESEARCH_REPORT_topic_v1_YYYY-MM-DD.md` when report exists
 
 ## Brief Template
+
+**Provenance tags:** end each decision line (Core Question, Success Criteria, each Scope line, Constraints, each pillar) with `[U]`, `[AI]`, or `[U-rev]`; default `[AI]`. Rules: `references/provenance-tags.md`. If an earlier report on the topic exists, seed Anti-Patterns and Constraints from its `LESSONS_<topic>.md` (`references/lessons-sidecar.md`).
 
 ```markdown
 # Research Brief: [Topic Title]
@@ -123,6 +125,14 @@ Update lifecycle fields as the brief progresses:
 - [Preferred source types: academic, industry, practitioner]
 - [Any specific sources to include or exclude]
 
+## Search Strategy
+_Developed in DOR Phase 2.5 (the pre-brief dialogue). The durable record of HOW the run is aimed —
+sharpened WITH the human before launch to fight over-assumption._
+- **Research profile** [technical / historical / textual / market / scientific / ... — detect-and-confirm; drives engine + question selection. See `search-engine-selection.md`.]
+- **Engine assignment by pillar** [per the profile's engine set; e.g. technical → papers + repositories and issues + community discussion. Non-technical profiles use their own engines.]
+- **Query angles** [the curated set — widened beyond one framing; make more than you need, keep the best]
+- **Where the elite knowledge lives** [hypothesized venues / authors / vocabularies to target]
+
 ## Validation Standard
 [Standard | High | Paranoid]
 
@@ -130,6 +140,13 @@ Update lifecycle fields as the brief progresses:
 [Report structure preferences, if any. Defaults to standard TITAN report.]
 
 ---
+
+## Data rows
+[Optional; include when the question compares entities or measures something. The pillars below end their files with one fenced ```json block per entity in this shape, and the report's charts are built from these rows (`references/report-visuals.md`).]
+- Entity: [what one row is, e.g. one note-taking app]
+- Emitted by: [pillar IDs]
+- Fields: [field: type and allowed values, e.g. `offline_level: int 0-4`, `price_usd_year: number`, `can.sync: full|partial|none`]; unknown = null, never guessed
+- Charts this should support: [the comparisons the report will argue, e.g. "which app can do what", "price for a team of 50"]
 
 ---
 
@@ -159,11 +176,11 @@ User-specified pillars default to high priority and cannot be eliminated by emer
 
 ---
 
-## Claude Working Notes
-_Internal section. Not shown to user unless requested._
+## Setup Notes
+_What was settled while the brief was built. The user can read it; nothing in it is private commentary._
 
 ### Hypotheses to Test
-- [Research hypotheses generated during brief building]
+- [Hypotheses the research will test, each stated as a claim]
 
 ### Questions for User
 - [Unresolved questions flagged during facilitation]
@@ -171,8 +188,12 @@ _Internal section. Not shown to user unless requested._
 ### Red Flags
 - [Potential issues with scope, feasibility, or framing]
 
+### Pre-Brief Dialogue (DOR Phase 2.5) + Digest Handoff (Phase 3)
+- [Dialogue: what was surfaced, what the human sharpened / corrected, number of rounds, how closure was reached]
+- [Digest handoff: meaningful FYIs / caught gaps / final questions surfaced (or "near-silent, nothing material")]
+
 ### Emergent Notes
-- [Insights that surfaced during brief building that don't fit above sections]
+- [Facts found during brief building that fit no section above]
 ```
 
 ## Lifecycle Flow
@@ -190,7 +211,7 @@ Draft -> Validated -> Titan-Ready -> Research-Complete
 
 - "Optional" sections (Hypothesis, Source Preferences, Divergence Requirements) are
   only optional if genuinely not applicable. The facilitator should still ask.
-- Claude Working Notes: always populated. This is where Claude tracks internal state.
+- Setup Notes: always populated: hypotheses to test, questions still open, red flags, and what the alignment round settled.
 - Core Question and Success Criteria are NEVER optional.
 
 ## Edge Cases
@@ -209,7 +230,7 @@ Draft -> Validated -> Titan-Ready -> Research-Complete
 **Express mode:**
 - Create brief with Core Question filled, all other sections marked "[Express mode]"
 - Set `titan_ready: true`, `dor_quality_gates_passed: false`
-- Note in Claude Working Notes: "Express mode; abbreviated brief"
+- Note in Setup Notes: "Express mode; abbreviated brief"
 
 **Existing brief for same topic:**
 - Check for existing briefs before creating

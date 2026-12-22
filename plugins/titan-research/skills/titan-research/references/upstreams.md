@@ -28,23 +28,17 @@ what we adopted, what we passed on, and why.
 | `passed` | Evaluated and judged not-applicable. Recorded so we don't re-evaluate the same upstream blindly in future. |
 | `monitoring` | Watching for changes; not yet evaluated in detail. |
 
-## Convention for Other Skills
-
-This file's pattern (`references/upstreams.md` with this table shape) is
-proposed as a cross-skill convention. Skill-forge, copy-writer, doppelganger,
-and other skills that benefit from durable prior-art tracking should adopt
-the same structure. Naming consistency aids cross-skill maintenance.
-
 ## Register
 
 | Source | URLs | License | Status | Last evaluated | What's applicable | What's not |
 |---|---|---|---|---|---|---|
-| Feynman (AI research agent) | https://www.feynman.is/ ; https://github.com/companion-inc/feynman | MIT | `tracked` (partial-incorporated: Verifier sub-agent pattern → see `multi-phase-protocol.md` Standalone-Readability Lens) | 2026-05-13 | (a) Role-based agent specialization (Researcher → Reviewer → Writer → Verifier) as a layer on top of topic-based pillar allocation; (b) Verifier-as-sub-agent pattern for runtime citation/quality enforcement (partially adopted in Change 9, 2026-05-13); (c) Slash-command workflow library (/lit /audit /replicate as composable skills) — pattern suggestive for future /titan-lit, /titan-audit decomposition. | Tooling stack (AlphaXiv paper search, HuggingFace Hub, Docker/Modal/RunPod GPU providers) — scientific-experimental tooling out of scope for titan-research's "decision-ready intelligence" framing. |
+| Feynman (AI research agent) | https://www.feynman.is/ ; https://github.com/companion-inc/feynman | MIT | `tracked` (partial-incorporated: Verifier sub-agent pattern → see `multi-phase-protocol.md` Standalone-Readability Lens) | 2026-05-13 | (a) Role-based agent specialization (Researcher → Reviewer → Writer → Verifier) as a layer on top of topic-based pillar allocation; (b) Verifier-as-sub-agent pattern for runtime citation/quality enforcement (partially adopted); (c) Slash-command workflow library (/lit /audit /replicate as composable skills) — pattern suggestive for future /titan-lit, /titan-audit decomposition. | Tooling stack (AlphaXiv paper search, HuggingFace Hub, Docker/Modal/RunPod GPU providers) — scientific-experimental tooling out of scope for titan-research's "decision-ready intelligence" framing. |
+| Orchestra Research, AI-Research-SKILLs (open library) | https://github.com/Orchestra-Research/AI-Research-SKILLs ; https://www.orchestra-research.com/ | MIT | `incorporated` (six patterns; paraphrased, not copied) | 2026-11-11 (pin `773a529`, v1.7.2) | (1) lessons ledger → `lessons-sidecar.md`; (2) "write the abstract from findings" test → Phase 5 BLUF test (`output-and-filing.md`); (3) `ara-rigor-reviewer` D1 + D3 with verbatim spans → `claim-audit.md` + the `titan-research:claim-auditor` helper; (4) `ara-research-manager` provenance tags → `provenance-tags.md`; (5) DEEPEN / BROADEN / PIVOT / CONCLUDE → `report-standardization.md` direction label; (6) research-ideation frameworks → `prebrief-surface-template.md` ideation menu. | ML-engineering skills (categories 01-20), the `/loop 20m` never-idle continuity doctrine (contradicts human-aims-the-run), `research-state.yaml` (the disk checkpoints own run state), the ARA compiler, the hosted cloud-GPU product. Re-check trigger: next major Titan version, or the open repo shipping a new research-method category, whichever comes first. |
 
 ## Re-Evaluation Cadence
 
 Review this register:
-- At each major version bump of titan-research (currently v2.0)
+- At each major version bump of titan-research
 - When a tracked upstream releases a major version itself
 - When a new run surfaces a discipline gap that an upstream may already have solved
 
@@ -57,7 +51,3 @@ When evaluating a new external system, add a row with:
 4. **Last evaluated date** — ISO 8601
 5. **What's applicable** — concrete concepts, primitives, or patterns. If `incorporated`, name the specific skill file where the concept lives.
 6. **What's not** — explicit non-applicable scope. Useful so future evaluation knows what NOT to re-investigate.
-
-A brief evaluation memo (1-2 pages, in `_workspace/` of the calling project)
-should accompany the first entry. Subsequent re-evaluations append to that
-memo with date stamps.

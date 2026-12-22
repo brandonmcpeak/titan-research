@@ -5,7 +5,6 @@ module: multi-phase-protocol
 phase: "Within-run, multi-phase orchestration (spans Phases 1-4 of SKILL.md)"
 date: 2026-05-13
 note: >
-  Born from the 2026-05-13 claude-design-skill v3 multi-phase run.
   Covers within-run, cross-phase orchestration. Distinct from sequential-chaining.md
   which covers between-run inheritance.
 ---
@@ -193,7 +192,7 @@ Phase 1 → Location for the full structure.
 Short version:
 
 ```
-resources/research/reports/<topic-kebab>_run_<date>/
+research/reports/<topic-kebab>_run_<date>/
 ├── README.md                                        # run index
 ├── RESEARCH_REPORT_<topic>_master_v1_<date>.md      # master synthesis (canonical deliverable, root)
 ├── ph1/                                             # Phase 1 — phase report nests with its pillar files
@@ -206,7 +205,23 @@ resources/research/reports/<topic-kebab>_run_<date>/
     └── P8_<name>.md
 ```
 
-Phase reports nest under their phase subdir alongside the pillar files they synthesize, not as siblings of master. Master alone sits at root because it is the canonical deliverable; phase reports are intermediate authorities and belong with the pillar files they consolidate. This corrects a prior pattern that placed phase reports as siblings of master, which created visual competition between the canonical artifact and its intermediates.
+Phase reports nest under their phase subdir alongside the pillar files they synthesize, not as siblings of master. Master alone sits at root because it is the canonical deliverable; phase reports are intermediate authorities and belong with the pillar files they consolidate.
+
+## Writer Discipline (paste into EVERY writer prompt)
+
+Every agent that writes a durable artifact (a phase report, the master, a gate or self-assessment doc, a meta-analysis, a revision pass) gets this block verbatim in its prompt. Subagents do not inherit the parent's hooks or this file, so a writer that never saw the block will not follow it.
+
+```text
+WRITER DISCIPLINE (non-negotiable)
+- No em dashes (U+2014). Use a comma, colon, semicolon, parenthesis, or period. A verifier greps for zero.
+- Banned words: comprehensive, robust, leverage (as a verb), delve, tapestry, realm, navigate / journey / landscape as metaphor, furthermore, moreover, pivotal, "it is important to note", "in conclusion". No "§" in body prose.
+- Citations: numbered [N] at synthesis level, single-bracket form "[3] [32]" (never "[3, 32]"); every factual claim cited; every number in the Sources list is cited at least once and every cited number exists (crosswalk claim by claim; a sorted-unique grep hides orphans).
+- Provenance: every Key Findings bullet and Decision Matrix row carries its source tag [P#] (or [E] for emergent); tag load-bearing body claims too, not every sentence.
+- Inside an Obsidian vault, file references use [[wikilinks]], never [text](path.md); external URLs stay normal links.
+- Never soften or drop a finding to make it palatable; flag doubts in the Research Success Report.
+```
+
+**Check after the run:** `grep -c '—'` over every written artifact returns 0, and every report carries `[P#]` tags.
 
 ## Quality Gates (Multi-Phase Specific)
 
@@ -228,10 +243,3 @@ Run these in addition to `report-standardization.md` Quality Gates:
 - **Surfacing every adjustment to the user.** Phase 1 → 2 transitions with only minor scope clarifications do not need a checkpoint. Only material drift (>20% scope change, new emergent pillar) requires explicit gating.
 - **Synthesis-level citation vacuum.** Pillar files have dense inline cites; the phase + master reports have few or none. See `report-standardization.md` Inline Citation Propagation for the discipline.
 - **Flat directory.** Multi-phase artifacts in a flat `reports/` lose run cohesion. Use the run-dir pattern.
-
-## Reference Example
-
-The 2026-05-13 `claude-design-skill_run_2026-05-13/` directory in the research
-repo (`resources/research/reports/claude-design-skill_run_2026-05-13/`) is a
-worked example matching this protocol. Use it as a structural template when
-launching the next multi-phase run.

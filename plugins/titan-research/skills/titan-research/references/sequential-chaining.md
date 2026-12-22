@@ -4,11 +4,6 @@ skill: titan-research
 module: sequential-chaining
 phase: "Post-research (after Phase 4)"
 date: 2026-04-08
-note: >
-  This module was planned but never built for the original claude.ai system.
-  Created for the Claude Code skill based on behavioral specs scattered across
-  the original system instructions, definitions-concepts, brief-scaffolding,
-  report-standardization, thinking-file, and discussion-documents modules.
 ---
 
 > **Scope distinction:** This module covers BETWEEN-run inheritance (Run N → Run N+1). For multi-phase research orchestration WITHIN a single run (Phase 1 dispatch → Phase 1 synthesis → scope-adjust → Phase 2 dispatch → master synthesis), see `multi-phase-protocol.md`. The master report (within-run cross-phase synthesis) is distinct from chained runs (between-run inheritance). The two can compose: a multi-phase Run 1 whose master report identifies gaps that justify a Run 2.
@@ -152,17 +147,17 @@ At depth 3+, explicitly ask the user: "We've done [N] runs on this topic. The
 marginal value of another run is likely low. Should we synthesize what we have,
 or is there a specific critical gap that justifies another pass?"
 
-## Thinking File for Chained Research
+## Run Log for Chained Research
 
-Create a NEW thinking file for each run: `_THINKING_topic_v[N+1]_date.md`
+Start a NEW run log for each run: `_RUNLOG_topic_v[N+1]_date.md`
 
-In the Initial Analysis section, reference the previous thinking file:
+Above its table, name the previous log (an older run may have a `_THINKING_*` file instead):
 ```
-**Previous Research:** _THINKING_topic_v[N]_date.md
-**Key Learnings Carried Forward:**
-- [Insight 1 from previous research]
-- [Insight 2 from previous research]
-**New Focus for This Iteration:** [what Run N+1 explores]
+**Previous run:** _RUNLOG_topic_v[N]_date.md
+**Findings this run builds on:**
+- [Finding 1 from the previous report]
+- [Finding 2 from the previous report]
+**New in this run:** [what Run N+1 covers]
 ```
 
 ## Discussion Documents as Chain Inputs

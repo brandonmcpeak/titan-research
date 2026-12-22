@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# acceptance-gates.sh — Phase 7 acceptance gates for publication-grade Titan research masters
+# acceptance-gates.sh — acceptance gates for publication-grade Titan research masters
 #
 # Runs the 5 hard gates from publication-grade-pass.md against a target markdown file.
 # Exit 0 if all gates pass; exit 1 if any gate fails (with a per-gate report).
@@ -7,9 +7,7 @@
 # Usage:
 #   acceptance-gates.sh <path/to/RESEARCH_REPORT_*_v2_*.md>
 #
-# Reference: ~/.claude/skills/titan-research/references/publication-grade-pass.md
-# First instance: agentic-harness-architecture_run_2026-05-15 (multi-source synthesis)
-# First multi-phase instance: claude-design-skill_run_2026-05-13
+# Reference: references/publication-grade-pass.md
 
 set -u
 
@@ -25,7 +23,7 @@ if [ ! -f "$F" ]; then
   exit 2
 fi
 
-echo "=== Phase 7 Acceptance Gates ==="
+echo "=== Acceptance Gates ==="
 echo "File: $F"
 echo ""
 

@@ -12,7 +12,7 @@ Two install paths. Choose by where you work.
 
 ### Install in Claude Code (primary)
 
-Requires Claude Code (free CLI). Works with any paid Claude plan that includes Claude Code access. Run from a terminal in any directory:
+Requires Claude Code (free CLI) and Python 3. The web page of a report also needs the Python package `markdown`. Works with any paid Claude plan that includes Claude Code access. Run from a terminal in any directory:
 
 ```
 /plugin marketplace add brandonmcpeak/titan-research
@@ -25,11 +25,11 @@ Then invoke from any Claude Code session:
 /titan-research <your research topic>
 ```
 
-Titan will Socratically stress-test the brief, build a thinking file, allocate pillars, and run the multi-phase loop. First run takes 30 to 90 minutes depending on phase count and source density.
+Titan will Socratically stress-test the brief, start a run log, allocate pillars, and run the multi-phase loop. First run takes 30 to 90 minutes depending on phase count and source density.
 
 ### Use in a Claude.ai project (secondary)
 
-If you do not have Claude Code, Titan also runs as a Claude.ai project. You will upload 16 files and set SKILL.md as the project instructions. The multi-phase orchestration falls back to single-phase (you run the parallel work yourself), but the methodology, report shape, acceptance gates, and humanizing patterns all apply.
+If you do not have Claude Code, Titan also runs as a Claude.ai project. You will upload the skill's files and set SKILL.md as the project instructions. The multi-phase orchestration falls back to single-phase (you run the parallel work yourself), but the methodology, report shape, acceptance gates, and humanizing patterns all apply.
 
 [Read the Claude.ai recipe →](docs/use-in-claude-ai.md)
 
@@ -37,7 +37,7 @@ If you do not have Claude Code, Titan also runs as a Claude.ai project. You will
 
 Three sub-protocols compose Titan. Each is documented as a standalone reference in [`plugins/titan-research/skills/titan-research/references/`](plugins/titan-research/skills/titan-research/references/); the orchestrator (`SKILL.md`) sequences them.
 
-**Multi-Phase Orchestration.** A Titan run is structured as N dependent phases. Each phase decomposes the work into pillars; pillar subagents run in parallel; outputs are synthesized between phases. Phase N+1 pillar scopes are rewritten from Phase N findings, not pre-frozen. Phase 0 (Intake Gatekeeper) and Phase 0.5 (Socratic Stress Test) act as quality gates: the work does not start until the brief survives premise validation.
+**Multi-Phase Orchestration.** A Titan run is structured as N dependent phases. Each phase decomposes the work into pillars; pillar subagents run in parallel; outputs are synthesized between phases. Phase N+1 pillar scopes are rewritten from Phase N findings, not pre-frozen. Phase 0 (Intake Gatekeeper) and Phase 0.5 (The Pre-Brief Dialogue) act as quality gates: the work does not start until the brief survives premise validation.
 
 **Publication-Grade Pass.** After the master draft is composed, Titan runs a two-pass cycle (V1 → CRITIQUE → V2). V1 is the dense, citation-saturated draft. CRITIQUE is a structured editorial pass that flags voice, density, and citation issues. V2 is the rewrite at consultant-briefing voice, with verified citations and a 90-minute-read shape. Reserved for genuinely public-shareable masters.
 
@@ -45,7 +45,7 @@ Three sub-protocols compose Titan. Each is documented as a standalone reference 
 
 ## First example
 
-The methodology is documented end-to-end in [`SKILL.md`](plugins/titan-research/skills/titan-research/SKILL.md) plus the 14 reference files in [`references/`](plugins/titan-research/skills/titan-research/references/). Published Titan reports will appear at [research.brandonmcpeak.com](https://research.brandonmcpeak.com).
+The methodology is documented end-to-end in [`SKILL.md`](plugins/titan-research/skills/titan-research/SKILL.md) plus the reference files in [`references/`](plugins/titan-research/skills/titan-research/references/). Published Titan reports will appear at [research.brandonmcpeak.com](https://research.brandonmcpeak.com).
 
 ## Scope
 
